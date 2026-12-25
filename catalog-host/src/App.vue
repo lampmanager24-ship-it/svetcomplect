@@ -13,7 +13,7 @@
           <a href="https://t.me/chandelier_manager" target="_blank" rel="noopener noreferrer" class="messenger-btn telegram-btn">Telegram</a>
           <a href="viber://chat?number=%2B380680910306" class="messenger-btn viber-btn">Viber</a>
           <a
-            href="https://www.instagram.com/light_time.design?gwpx=MWhyeWc5aHBwZmJieA%3D%3D&utm_source=qr"
+            href="https://www.instagram.com/svetcomplect.online?evlk=MWhyeWc5aHBwZmJieA%3D%3D&utm_source=qr"
             target="_blank"
             rel="noopener noreferrer"
             class="messenger-btn instagram-btn"
