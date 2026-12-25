@@ -369,7 +369,7 @@ const submitQuiz = async () => {
 .quiz-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.78);
+  background: rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(4px);
   display: flex;
   justify-content: center;
@@ -379,17 +379,78 @@ const submitQuiz = async () => {
 }
 
 .quiz-card {
-  background: #141416;
-  color: #f5f5f7;
+  --q-bg: #ffffff;
+  --q-surface: #f4f4f6;
+  --q-surface-hover: #eaeaef;
+  --q-border: #d4d4d8;
+  --q-text: #111113;
+  --q-muted: #52525b;
+  --q-accent: #2563eb;
+  --q-accent-soft: rgba(37, 99, 235, 0.12);
+  --q-primary-btn-bg: #111113;
+  --q-primary-btn-text: #ffffff;
+
+  background: var(--q-bg);
+  color: var(--q-text);
   width: 100%;
   max-width: 520px;
   max-height: 92vh;
   overflow-y: auto;
   border-radius: 16px;
-  border: 1px solid #2c2c30;
+  border: 1px solid var(--q-border);
   padding: 20px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
   box-sizing: border-box;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Системна темна тема */
+@media (prefers-color-scheme: dark) {
+  .quiz-card {
+    --q-bg: #141416;
+    --q-surface: #1f1f23;
+    --q-surface-hover: #25252b;
+    --q-border: #323238;
+    --q-text: #f5f5f7;
+    --q-muted: #a1a1aa;
+    --q-accent: #3b82f6;
+    --q-accent-soft: rgba(59, 130, 246, 0.18);
+    --q-primary-btn-bg: #ffffff;
+    --q-primary-btn-text: #111113;
+  }
+}
+
+/* Ручний перемикач теми на html / body */
+:global(html.dark) .quiz-card,
+:global(body.dark) .quiz-card,
+:global(html[data-theme='dark']) .quiz-card,
+:global(body[data-theme='dark']) .quiz-card {
+  --q-bg: #141416;
+  --q-surface: #1f1f23;
+  --q-surface-hover: #25252b;
+  --q-border: #323238;
+  --q-text: #f5f5f7;
+  --q-muted: #a1a1aa;
+  --q-accent: #3b82f6;
+  --q-accent-soft: rgba(59, 130, 246, 0.18);
+  --q-primary-btn-bg: #ffffff;
+  --q-primary-btn-text: #111113;
+}
+
+:global(html.light) .quiz-card,
+:global(body.light) .quiz-card,
+:global(html[data-theme='light']) .quiz-card,
+:global(body[data-theme='light']) .quiz-card {
+  --q-bg: #ffffff;
+  --q-surface: #f4f4f6;
+  --q-surface-hover: #eaeaef;
+  --q-border: #d4d4d8;
+  --q-text: #111113;
+  --q-muted: #52525b;
+  --q-accent: #2563eb;
+  --q-accent-soft: rgba(37, 99, 235, 0.12);
+  --q-primary-btn-bg: #111113;
+  --q-primary-btn-text: #ffffff;
 }
 
 .quiz-top {
@@ -403,14 +464,14 @@ const submitQuiz = async () => {
 .quiz-close {
   background: transparent;
   border: none;
-  color: #a1a1aa;
+  color: var(--q-muted);
   font-size: 14px;
   cursor: pointer;
   padding: 4px 6px;
 }
 .quiz-back:hover,
 .quiz-close:hover {
-  color: #fff;
+  color: var(--q-text);
 }
 
 .quiz-progress-wrap {
@@ -422,18 +483,18 @@ const submitQuiz = async () => {
 .quiz-progress-bar {
   flex: 1;
   height: 6px;
-  background: #27272a;
+  background: var(--q-surface);
   border-radius: 99px;
   overflow: hidden;
 }
 .quiz-progress-fill {
   height: 100%;
-  background: #3b82f6;
+  background: var(--q-accent);
   transition: width 0.25s ease;
 }
 .quiz-step-label {
   font-size: 12px;
-  color: #a1a1aa;
+  color: var(--q-muted);
   white-space: nowrap;
 }
 
@@ -441,17 +502,17 @@ const submitQuiz = async () => {
   font-size: 20px;
   font-weight: 700;
   margin: 0 0 6px;
-  color: #fff;
+  color: var(--q-text);
 }
 .quiz-hint {
   font-size: 13px;
-  color: #a1a1aa;
+  color: var(--q-muted);
   margin: 0 0 18px;
 }
 
 .quiz-group-label {
   font-size: 12px;
-  color: #a1a1aa;
+  color: var(--q-muted);
   margin-bottom: 8px;
   text-transform: uppercase;
   letter-spacing: 0.4px;
@@ -472,9 +533,9 @@ const submitQuiz = async () => {
   width: 100%;
   min-height: 54px;
   padding: 12px 16px;
-  background: #1f1f23;
-  color: #f4f4f5;
-  border: 1px solid #323238;
+  background: var(--q-surface);
+  color: var(--q-text);
+  border: 1px solid var(--q-border);
   border-radius: 12px;
   font-size: 14px;
   font-weight: 500;
@@ -483,13 +544,13 @@ const submitQuiz = async () => {
   transition: border-color 0.2s, background-color 0.2s;
 }
 .quiz-btn:hover {
-  border-color: #3b82f6;
-  background: #25252b;
+  border-color: var(--q-accent);
+  background: var(--q-surface-hover);
 }
 .quiz-btn.active {
-  border-color: #3b82f6;
-  background: rgba(59, 130, 246, 0.16);
-  color: #fff;
+  border-color: var(--q-accent);
+  background: var(--q-accent-soft);
+  color: var(--q-text);
 }
 
 .quiz-btn-center {
@@ -504,7 +565,7 @@ const submitQuiz = async () => {
 .check-box {
   width: 20px;
   height: 20px;
-  border: 1px solid #52525b;
+  border: 1px solid var(--q-border);
   border-radius: 6px;
   display: inline-flex;
   align-items: center;
@@ -513,9 +574,9 @@ const submitQuiz = async () => {
   flex-shrink: 0;
 }
 .quiz-btn-check.active .check-box {
-  background: #3b82f6;
-  border-color: #3b82f6;
-  color: #fff;
+  background: var(--q-accent);
+  border-color: var(--q-accent);
+  color: #ffffff;
 }
 
 .quiz-form {
@@ -530,19 +591,19 @@ const submitQuiz = async () => {
 }
 .quiz-field label {
   font-size: 13px;
-  color: #d4d4d8;
+  color: var(--q-text);
 }
 .quiz-field input {
-  background: #1f1f23;
-  border: 1px solid #323238;
-  color: #fff;
+  background: var(--q-surface);
+  border: 1px solid var(--q-border);
+  color: var(--q-text);
   padding: 12px 14px;
   border-radius: 10px;
   font-size: 15px;
   outline: none;
 }
 .quiz-field input:focus {
-  border-color: #3b82f6;
+  border-color: var(--q-accent);
 }
 
 .quiz-pills {
@@ -554,25 +615,25 @@ const submitQuiz = async () => {
   flex: 1;
   min-width: 90px;
   padding: 10px;
-  background: #1f1f23;
-  border: 1px solid #323238;
-  color: #e4e4e7;
+  background: var(--q-surface);
+  border: 1px solid var(--q-border);
+  color: var(--q-text);
   border-radius: 10px;
   font-size: 13px;
   cursor: pointer;
 }
 .pill-btn.active {
-  background: rgba(59, 130, 246, 0.2);
-  border-color: #3b82f6;
-  color: #fff;
+  background: var(--q-accent-soft);
+  border-color: var(--q-accent);
+  color: var(--q-text);
 }
 
 .quiz-submit-btn {
   width: 100%;
   min-height: 52px;
   margin-top: 14px;
-  background: #fff;
-  color: #111;
+  background: var(--q-primary-btn-bg);
+  color: var(--q-primary-btn-text);
   border: none;
   border-radius: 12px;
   font-size: 15px;
@@ -589,12 +650,12 @@ const submitQuiz = async () => {
 }
 .quiz-tg-btn {
   background: #24a1de;
-  color: #fff;
+  color: #ffffff;
 }
 
 .quiz-privacy {
   font-size: 12px;
-  color: #71717a;
+  color: var(--q-muted);
   text-align: center;
   margin: 0;
 }
@@ -617,7 +678,7 @@ const submitQuiz = async () => {
 }
 .quiz-done-text {
   font-size: 14px;
-  color: #d4d4d8;
+  color: var(--q-muted);
   line-height: 1.5;
   margin: 0 0 18px;
 }
