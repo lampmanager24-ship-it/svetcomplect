@@ -3,13 +3,47 @@
     <nav class="nav-links">
       <router-link to="/" class="btn-nav logo-link">Головна</router-link>
       <a href="tel:+380680910306" class="btn-nav phone-link">068 091 03 06</a>
-      
+
       <div class="messenger-links">
-        <a href="https://t.me/0680910306" target="_blank" rel="noopener noreferrer" class="messenger-btn telegram-btn" title="Написати в Telegram">
+        <a
+          href="https://t.me/0680910306"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="messenger-btn telegram-btn"
+          title="Написати в Telegram"
+        >
           Telegram
         </a>
-        <a href="viber://chat?number=%2B380680910306" class="messenger-btn viber-btn" title="Написати у Viber">
+        <a
+          href="viber://chat?number=%2B380680910306"
+          class="messenger-btn viber-btn"
+          title="Написати у Viber"
+        >
           Viber
+        </a>
+        <a
+          href="https://www.instagram.com/light_time.design?gwpx=MWhyeWc5aHBwZmJieA%3D%3D&utm_source=qr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="messenger-btn instagram-btn"
+          title="Відкрити Instagram"
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>Instagram</span>
         </a>
       </div>
     </nav>
@@ -76,9 +110,13 @@ export default {
 .messenger-links {
   display: flex;
   gap: 8px;
+  align-items: center;
 }
 
 .messenger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   text-decoration: none;
   font-size: 13px;
   font-weight: 500;
@@ -86,11 +124,11 @@ export default {
   border-radius: 6px;
   color: #fff;
   white-space: nowrap;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .messenger-btn:hover {
-  opacity: 0.9;
+  opacity: 0.94;
   transform: scale(1.05);
 }
 
@@ -100,6 +138,11 @@ export default {
 
 .viber-btn {
   background-color: #7360f2;
+}
+
+.instagram-btn {
+  background: linear-gradient(135deg, #f58529 0%, #dd2a7b 65%, #f77737 100%);
+  box-shadow: 0 2px 8px rgba(221, 42, 123, 0.28);
 }
 
 .btn-cart {

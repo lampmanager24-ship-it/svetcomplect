@@ -7,11 +7,35 @@
         <router-link v-if="isHome" to="/about" class="btn-nav">Про нас</router-link>
         <router-link v-else to="/" class="btn-nav">До головної</router-link>
 
-        <a href="tel:+380638533794" class="btn-nav phone-link">063 853 37 94</a>
+        <a href="tel:+380680910306" class="btn-nav phone-link">068 091 03 06</a>
         
         <div class="messenger-links">
           <a href="https://t.me/chandelier_manager" target="_blank" rel="noopener noreferrer" class="messenger-btn telegram-btn">Telegram</a>
-          <a href="viber://chat?number=%2B380638533794" class="messenger-btn viber-btn">Viber</a>
+          <a href="viber://chat?number=%2B380680910306" class="messenger-btn viber-btn">Viber</a>
+          <a
+            href="https://www.instagram.com/light_time.design?gwpx=MWhyeWc5aHBwZmJieA%3D%3D&utm_source=qr"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="messenger-btn instagram-btn"
+            title="Відкрити Instagram"
+          >
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>Instagram</span>
+          </a>
         </div>
       </nav>
 
@@ -143,8 +167,16 @@
           <p class="consultation-desc">Оберіть зручний спосіб зв'язку з нами:</p>
           <div class="consultation-buttons">
             <a href="https://t.me/chandelier_manager" target="_blank" rel="noopener noreferrer" class="con-btn telegram">Telegram</a>
-            <a href="viber://chat?number=%2B380638533794" class="con-btn viber">Viber</a>
-            <a href="tel:+380638533794" class="con-btn phone">063 853 37 94</a>
+            <a href="viber://chat?number=%2B380680910306" class="con-btn viber">Viber</a>
+            <a
+              href="https://www.instagram.com/light_time.design?gwpx=MWhyeWc5aHBwZmJieA%3D%3D&utm_source=qr"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="con-btn instagram"
+            >
+              Instagram
+            </a>
+            <a href="tel:+380680910306" class="con-btn phone">068 091 03 06</a>
           </div>
         </div>
       </div>
@@ -397,18 +429,27 @@ export default {
 .messenger-links {
   display: flex;
   gap: 4px;
+  align-items: center;
 }
 
 .messenger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   text-decoration: none;
   font-size: 11px;
-  padding: 3px 6px;
+  padding: 3px 7px;
   border-radius: 5px;
   color: #fff;
   font-weight: 500;
+  white-space: nowrap;
 }
 .telegram-btn { background-color: #24a1de; }
 .viber-btn { background-color: #7360f2; }
+.instagram-btn {
+  background: linear-gradient(135deg, #f58529 0%, #dd2a7b 65%, #f77737 100%);
+  box-shadow: 0 2px 6px rgba(221, 42, 123, 0.25);
+}
 
 .btn-cart {
   display: flex;
@@ -563,6 +604,7 @@ export default {
 .con-btn { display: block; text-decoration: none; padding: 10px; border-radius: 8px; font-weight: 600; color: #fff; font-size: 13px; }
 .con-btn.telegram { background-color: #24a1de; }
 .con-btn.viber { background-color: #7360f2; }
+.con-btn.instagram { background: linear-gradient(135deg, #f58529 0%, #dd2a7b 65%, #f77737 100%); }
 .con-btn.phone { background-color: #111; }
 
 /* Ефект збільшення при наведенні для кнопок і посилань у шапці */
