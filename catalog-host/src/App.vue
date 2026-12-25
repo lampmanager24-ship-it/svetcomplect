@@ -55,7 +55,7 @@
     <!-- ВМІСТ СТОРІНОК -->
     <main class="page-content">
       <router-view 
-        @open-consultation="isConsultationOpen = true" 
+        @open-consultation="isQuizOpen = true" 
         @open-points-modal="isPointsModalOpen = true"
         @open-tracks230v-modal="isTracks230vModalOpen = true"
         @open-magnetic-modal="isMagneticModalOpen = true"
@@ -275,15 +275,26 @@
       </div>
     </div>
 
+    <!-- КВІЗ -->
+    <QuizModal
+      :is-open="isQuizOpen"
+      :ref-code="refCode"
+      @close="isQuizOpen = false"
+    />
+
   </div>
 </template>
 
 <script>
-import { ref, computed, reactive } from 'vue'
+import { ref, computed, reactive, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import QuizModal from './components/QuizModal.vue'
 
 export default {
   name: 'App',
+  components: {
+    QuizModal
+  },
   setup() {
     const route = useRoute()
     const isCartOpen = ref(false)
@@ -292,6 +303,8 @@ export default {
     const isTracks230vModalOpen = ref(false)
     const isMagneticModalOpen = ref(false)
     const isCheckoutStep = ref(false)
+    const isQuizOpen = ref(false)
+    const refCode = ref('')
     const cart = ref([])
 
     const orderForm = reactive({ fullName: '', phone: '', city: '', warehouse: '', comment: '' })
@@ -299,6 +312,23 @@ export default {
     const isHome = computed(() => route.path === '/')
     const totalCount = computed(() => cart.value.reduce((sum, item) => sum + item.quantity, 0))
     const totalPrice = computed(() => cart.value.reduce((sum, item) => sum + (item.price * item.quantity), 0))
+
+    const syncQuizFromUrl = () => {
+      const params = new URLSearchParams(window.location.search)
+      const refParam = params.get('ref')
+      const quizParam = params.get('quiz')
+      const openByQuery = quizParam === '1' || quizParam === 'true' || route.path === '/quiz'
+
+      if (refParam) {
+        refCode.value = refParam
+        isQuizOpen.value = true
+      } else if (openByQuery) {
+        isQuizOpen.value = true
+      }
+    }
+
+    onMounted(syncQuizFromUrl)
+    watch(() => route.fullPath, syncQuizFromUrl)
 
     const openCartModal = () => { isCartOpen.value = true }
     const closeCartModal = () => {
@@ -370,7 +400,7 @@ export default {
 
     return {
       isHome, isCartOpen, isConsultationOpen, isPointsModalOpen, isTracks230vModalOpen, isMagneticModalOpen,
-      isCheckoutStep, cart, totalCount, totalPrice, orderForm,
+      isCheckoutStep, isQuizOpen, refCode, cart, totalCount, totalPrice, orderForm,
       openCartModal, closeCartModal, addToCart, increaseQuantity, decreaseQuantity, removeFromCart, submitOrder
     }
   }
