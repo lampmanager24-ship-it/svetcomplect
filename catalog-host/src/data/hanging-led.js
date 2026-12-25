@@ -1,10 +1,10 @@
 export const hangingLedProducts = [
   { id: 1, name: 'Люстра підвісна LED', specs: "70 Вт 500x1200 мм Золота", price: 3970, image: '/images/pendantsImg/pendants99.webp' },
-  { id: 2, name: 'Люстра підвісна LED', specs: "75 Вт 600x1100 мм", price: 1720, image: '/images/pendantsImg/pendants89.webp' },
-  { id: 3, name: 'Люстра підвісна LED', specs: "160 Вт 600x1200 мм", price: 4990, image: '/images/pendantsImg/pendants97.webp' },
+  { id: 2, name: 'Люстра підвісна LED', specs: "75 Вт 600x1100 мм", price: 1720, image: '/images/pendantsImg/pendants89.png' },
+  { id: 3, name: 'Люстра підвісна LED', specs: "160 Вт 600x1200 мм", price: 4990, image: '/images/pendantsImg/pendants97.png' },
   { id: 4, name: 'Люстра підвісна LED', specs: "85 Вт 600x1200 мм Чорна", price: 2870, image: '/images/pendantsImg/pendants100.webp' },
   { id: 5, name: 'Люстра підвісна LED', specs: "85 Вт 600x1200 мм Чорна", price: 2870, image: '/images/pendantsImg/pendants101.webp' },
-  { id: 6, name: 'Люстра підвісна LED', specs: "100 Вт 500x500x1200 мм", price: 3250, image: '/images/pendantsImg/pendants18.webp' },
+  { id: 6, name: 'Люстра підвісна LED', specs: "100 Вт 500x500x1200 мм", price: 3250, image: '/images/pendantsImg/pendants18.png' },
   { id: 7, name: 'Люстра підвісна LED', specs: "Розміри: В - 110 см Ш - 150 см Джерело світла: світлодіодна, 157 W, (8635 lm)", price: 7920, image: '/images/pendantsImg/pendants4.jpg' },
   { id: 8, name: 'Люстра підвісна LED', specs: "Розміри: В - 110 см Ш - 150 см Джерело світла: світлодіодна, 157 W, (8635 lm)", price: 8640, image: '/images/pendantsImg/pendants5.jpg' },
   { id: 9, name: 'Люстра підвісна LED', specs: "Розміри: В - 135 см Ш - 80 см Д - 140 см Джерело світла: світлодіодна, 135 W, (7425 lm)", price: 9270, image: '/images/pendantsImg/pendants98.jpg' },
